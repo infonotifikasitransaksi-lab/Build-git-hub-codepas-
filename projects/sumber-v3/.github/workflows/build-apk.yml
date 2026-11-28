@@ -9,11 +9,10 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - name: Build with Gradle
         run: |
-          cd projects/sumber-v3
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          chmod +x projects/sumber-v3/gradlew
+          cd projects/sumber-v3 && ./gradlew assembleDebug --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: projects/sumber-v3/app/build/outputs/apk/debug/*.apk
+          path: projects/sumber-v3/app/build/outputs/apk/debug/app-debug.apk
