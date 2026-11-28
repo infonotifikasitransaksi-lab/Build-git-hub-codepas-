@@ -27,34 +27,95 @@
         android:rowCount="5"
         android:layout_marginTop="16dp">
 
-        <!-- Row 1 -->
-        <Button android:id="@+id/btnClear" android:text="C" style="@style/CalcButtonStyle" android:backgroundTint="#CF6679"/>
-        <Button android:id="@+id/btnBack" android:text="⌫" style="@style/CalcButtonStyle" android:backgroundTint="#333333"/>
-        <Button android:id="@+id/btnPercent" android:text="%" style="@style/CalcButtonStyle" android:backgroundTint="#333333"/>
-        <Button android:id="@+id/btnDiv" android:text="÷" style="@style/CalcButtonStyle" android:backgroundTint="#FF9800"/>
+        <Button
+            android:id="@+id/btnClear"
+            style="@style/CalcButtonStyle"
+            android:text="C"
+            android:backgroundTint="#D32F2F" />
+        <Button
+            android:id="@+id/btnBracket"
+            style="@style/CalcButtonStyle"
+            android:text="("
+            android:backgroundTint="#333333" />
+        <Button
+            android:id="@+id/btnPercent"
+            style="@style/CalcButtonStyle"
+            android:text=")"
+            android:backgroundTint="#333333" />
+        <Button
+            android:id="@+id/btnDiv"
+            style="@style/CalcButtonStyle"
+            android:text="/"
+            android:backgroundTint="#FF9800" />
 
-        <!-- Row 2 -->
-        <Button android:id="@+id/btn7" android:text="7" style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btn8" android:text="8" style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btn9" android:text="9" style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btnMul" android:text="×" style="@style/CalcButtonStyle" android:backgroundTint="#FF9800"/>
+        <Button
+            android:id="@+id/btn7"
+            style="@style/CalcButtonStyle"
+            android:text="7" />
+        <Button
+            android:id="@+id/btn8"
+            style="@style/CalcButtonStyle"
+            android:text="8" />
+        <Button
+            android:id="@+id/btn9"
+            style="@style/CalcButtonStyle"
+            android:text="9" />
+        <Button
+            android:id="@+id/btnMul"
+            style="@style/CalcButtonStyle"
+            android:text="*"
+            android:backgroundTint="#FF9800" />
 
-        <!-- Row 3 -->
-        <Button android:id="@+id/btn4" android:text="4" style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btn5" android:text="5" style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btn6" android:text="6" style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btnSub" android:text="-" style="@style/CalcButtonStyle" android:backgroundTint="#FF9800"/>
+        <Button
+            android:id="@+id/btn4"
+            style="@style/CalcButtonStyle"
+            android:text="4" />
+        <Button
+            android:id="@+id/btn5"
+            style="@style/CalcButtonStyle"
+            android:text="5" />
+        <Button
+            android:id="@+id/btn6"
+            style="@style/CalcButtonStyle"
+            android:text="6" />
+        <Button
+            android:id="@+id/btnSub"
+            style="@style/CalcButtonStyle"
+            android:text="-"
+            android:backgroundTint="#FF9800" />
 
-        <!-- Row 4 -->
-        <Button android:id="@+id/btn1" android:text="1" style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btn2" android:text="2" style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btn3" android:text="3" style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btnAdd" android:text="+" style="@style/CalcButtonStyle" android:backgroundTint="#FF9800"/>
+        <Button
+            android:id="@+id/btn1"
+            style="@style/CalcButtonStyle"
+            android:text="1" />
+        <Button
+            android:id="@+id/btn2"
+            style="@style/CalcButtonStyle"
+            android:text="2" />
+        <Button
+            android:id="@+id/btn3"
+            style="@style/CalcButtonStyle"
+            android:text="3" />
+        <Button
+            android:id="@+id/btnAdd"
+            style="@style/CalcButtonStyle"
+            android:text="+"
+            android:backgroundTint="#FF9800" />
 
-        <!-- Row 5 -->
-        <Button android:id="@+id/btnZero" android:text="0" style="@style/CalcButtonStyle" android:layout_columnSpan="2" android:layout_width="0dp"/>
-        <Button android:id="@+id/btnDot" android:text="." style="@style/CalcButtonStyle"/>
-        <Button android:id="@+id/btnEquals" android:text="=" style="@style/CalcButtonStyle" android:backgroundTint="#4CAF50"/>
+        <Button
+            android:id="@+id/btn0"
+            style="@style/CalcButtonStyle"
+            android:layout_columnSpan="2"
+            android:text="0" />
+        <Button
+            android:id="@+id/btnDot"
+            style="@style/CalcButtonStyle"
+            android:text="." />
+        <Button
+            android:id="@+id/btnEqual"
+            style="@style/CalcButtonStyle"
+            android:text="="
+            android:backgroundTint="#4CAF50" />
 
     </GridLayout>
 
