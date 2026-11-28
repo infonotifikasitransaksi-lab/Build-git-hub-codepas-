@@ -8,9 +8,9 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
     private lateinit var tvInput: TextView
     private var currentInput = ""
-    private var operand1 = 0.0
-    private var pendingOperator = ""
-    private var isNewOperation = true
+    private var operator = ""
+    private var firstValue = 0.0
+    private var isNewOp = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -18,74 +18,61 @@ class MainActivity : AppCompatActivity() {
 
         tvInput = findViewById(R.id.tvInput)
 
-        val digitIds = listOf(
+        val btnIds = listOf(
             R.id.btn0, R.id.btn1, R.id.btn2, R.id.btn3, R.id.btn4,
             R.id.btn5, R.id.btn6, R.id.btn7, R.id.btn8, R.id.btn9, R.id.btnDot
         )
 
-        val listener = android.view.View.OnClickListener { view ->
-            val button = view as Button
-            val text = button.text.toString()
-
-            if (isNewOperation) {
+        val listener = android.view.View.OnClickListener { v ->
+            if (isNewOp) {
                 currentInput = ""
-                isNewOperation = false
+                isNewOp = false
             }
-
-            if (text == "." && currentInput.contains(".")) return@OnClickListener
-
-            currentInput += text
+            val b = v as Button
+            currentInput += b.text.toString()
             tvInput.text = currentInput
         }
 
-        digitIds.forEach { id ->
+        for (id in btnIds) {
             findViewById<Button>(id).setOnClickListener(listener)
         }
 
         findViewById<Button>(R.id.btnClear).setOnClickListener {
             currentInput = ""
-            operand1 = 0.0
-            pendingOperator = ""
-            isNewOperation = true
+            operator = ""
+            firstValue = 0.0
+            isNewOp = true
             tvInput.text = "0"
         }
 
-        val opListener = android.view.View.OnClickListener { view ->
-            val button = view as Button
+        val opListener = android.view.View.OnClickListener { v ->
+            val b = v as Button
+            operator = b.text.toString()
             if (currentInput.isNotEmpty()) {
-                operand1 = currentInput.toDouble()
+                firstValue = currentInput.toDouble()
             }
-            pendingOperator = button.text.toString()
-            isNewOperation = true
+            isNewOp = true
         }
 
-        listOf(R.id.btnAdd, R.id.btnSub, R.id.btnMul, R.id.btnDiv).forEach { id ->
-            findViewById<Button>(id).setOnClickListener(opListener)
-        }
+        findViewById<Button>(R.id.btnAdd).setOnClickListener(opListener)
+        findViewById<Button>(R.id.btnSub).setOnClickListener(opListener)
+        findViewById<Button>(R.id.btnMul).setOnClickListener(opListener)
+        findViewById<Button>(R.id.btnDiv).setOnClickListener(opListener)
 
-        findViewById<Button>(R.id.btnEquals).setOnClickListener {
-            if (currentInput.isNotEmpty() && pendingOperator.isNotEmpty()) {
-                val operand2 = currentInput.toDouble()
-                val result = when (pendingOperator) {
-                    "+" -> operand1 + operand2
-                    "-" -> operand1 - operand2
-                    "×" -> operand1 * operand2
-                    "÷" -> if (operand2 != 0.0) operand1 / operand2 else Double.NaN
-                    else -> operand2
+        findViewById<Button>(R.id.btnEqual).setOnClickListener {
+            if (currentInput.isNotEmpty() && operator.isNotEmpty()) {
+                val secondValue = currentInput.toDouble()
+                var result = 0.0
+                when (operator) {
+                    "+" -> result = firstValue + secondValue
+                    "-" -> result = firstValue - secondValue
+                    "*" -> result = firstValue * secondValue
+                    "/" -> result = if (secondValue != 0.0) firstValue / secondValue else 0.0
                 }
-
-                if (result.isNaN()) {
-                    tvInput.text = "Error"
-                } else {
-                    tvInput.text = if (result == result.toLong().toDouble()) {
-                        result.toLong().toString()
-                    } else {
-                        result.toString()
-                    }
-                }
+                tvInput.text = if (result % 1.0 == 0.0) result.toLong().toString() else result.toString()
                 currentInput = tvInput.text.toString()
-                pendingOperator = ""
-                isNewOperation = true
+                isNewOp = true
+                operator = ""
             }
         }
     }
