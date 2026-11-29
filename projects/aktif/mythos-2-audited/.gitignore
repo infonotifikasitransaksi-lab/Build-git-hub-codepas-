@@ -1,0 +1,22 @@
+# Build & IDE
+.gradle/
+build/
+app/build/
+.idea/
+*.iml
+local.properties
+
+# Secrets & signing keys
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.pfx
+.env
+.env.*
+.ssh/
+.aws/
+google-services.json
+.kita_bak/
