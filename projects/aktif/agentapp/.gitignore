@@ -1,0 +1,14 @@
+build/
+.gradle/
+local.properties
+*.apk
+keystore.properties
+*.jks
+*.keystore
+.kita-*
+.env
+.env.*
+*.pem
+*.key
+google-services.json
+.kita_bak/
